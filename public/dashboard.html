@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | SafeTrack</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/vendor/chart.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
+  </head>
+  <body class="app-page">
+    <aside class="sidebar">
+      <a class="mini-brand" href="/dashboard.html">
+        <span class="brand-mark">ST</span>
+        <span>SafeTrack</span>
+      </a>
+      <nav class="side-nav" aria-label="Main">
+        <a href="/dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="/report.html" data-nav="report">New Report</a>
+        <a href="/incidents.html" data-nav="incidents">Incidents</a>
+        <a href="/admin.html" data-nav="admin" data-admin-only>Admin</a>
+      </nav>
+      <button class="ghost-btn logout-btn" type="button" data-logout>Logout</button>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Operations overview</p>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="user-chip">
+          <span id="userInitials">ST</span>
+          <div>
+            <strong id="userName">User</strong>
+            <small id="userRole">Role</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="metric-grid" aria-label="Key metrics">
+        <article class="metric-card">
+          <span>Total reports</span>
+          <strong id="totalReports">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Open cases</span>
+          <strong id="openCases">0</strong>
+        </article>
+        <article class="metric-card danger">
+          <span>Critical</span>
+          <strong id="criticalCases">0</strong>
+        </article>
+        <article class="metric-card warning">
+          <span>Near misses</span>
+          <strong id="nearMissCases">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Avg resolution</span>
+          <strong id="avgResolution">0h</strong>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="panel wide">
+          <div class="panel-heading">
+            <h2>14-day trend</h2>
+          </div>
+          <div class="chart-box">
+            <canvas id="trendChart" aria-label="Incident trend chart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Status mix</h2>
+          </div>
+          <div class="chart-box compact">
+            <canvas id="statusChart" aria-label="Status chart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Severity mix</h2>
+          </div>
+          <div class="chart-box compact">
+            <canvas id="severityChart" aria-label="Severity chart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel wide">
+          <div class="panel-heading">
+            <h2>Recent reports</h2>
+            <a class="text-link" href="/incidents.html">View all</a>
+          </div>
+          <div id="recentList" class="recent-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Departments</h2>
+          </div>
+          <div id="departmentList" class="bar-list"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

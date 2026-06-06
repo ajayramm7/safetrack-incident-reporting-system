@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Incidents | SafeTrack</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/incidents.js" defer></script>
+  </head>
+  <body class="app-page">
+    <aside class="sidebar">
+      <a class="mini-brand" href="/dashboard.html">
+        <span class="brand-mark">ST</span>
+        <span>SafeTrack</span>
+      </a>
+      <nav class="side-nav" aria-label="Main">
+        <a href="/dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="/report.html" data-nav="report">New Report</a>
+        <a href="/incidents.html" data-nav="incidents">Incidents</a>
+        <a href="/admin.html" data-nav="admin" data-admin-only>Admin</a>
+      </nav>
+      <button class="ghost-btn logout-btn" type="button" data-logout>Logout</button>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Case management</p>
+          <h1>Incidents</h1>
+        </div>
+        <div class="user-chip">
+          <span id="userInitials">ST</span>
+          <div>
+            <strong id="userName">User</strong>
+            <small id="userRole">Role</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="filter-panel">
+        <form id="filterForm" class="filter-grid">
+          <input name="search" type="search" placeholder="Search case, location, title">
+          <select name="status" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="submitted">Submitted</option>
+            <option value="under_review">Under review</option>
+            <option value="assigned">Assigned</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+          <select name="severity" aria-label="Filter by severity">
+            <option value="">All severities</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+          <select name="reportType" aria-label="Filter by type">
+            <option value="">All types</option>
+            <option value="incident">Incident</option>
+            <option value="near_miss">Near miss</option>
+            <option value="hazard">Hazard</option>
+          </select>
+          <button class="primary-btn" type="submit">Apply</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Case register</h2>
+          <span id="resultCount" class="muted">0 records</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Type</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Department</th>
+                <th>Reported</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="incidentRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <aside id="detailPanel" class="detail-panel" aria-live="polite"></aside>
+  </body>
+</html>

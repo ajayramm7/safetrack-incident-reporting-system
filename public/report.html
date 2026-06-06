@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New Report | SafeTrack</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/report.js" defer></script>
+  </head>
+  <body class="app-page">
+    <aside class="sidebar">
+      <a class="mini-brand" href="/dashboard.html">
+        <span class="brand-mark">ST</span>
+        <span>SafeTrack</span>
+      </a>
+      <nav class="side-nav" aria-label="Main">
+        <a href="/dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="/report.html" data-nav="report">New Report</a>
+        <a href="/incidents.html" data-nav="incidents">Incidents</a>
+        <a href="/admin.html" data-nav="admin" data-admin-only>Admin</a>
+      </nav>
+      <button class="ghost-btn logout-btn" type="button" data-logout>Logout</button>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Report intake</p>
+          <h1>New safety report</h1>
+        </div>
+        <div class="user-chip">
+          <span id="userInitials">ST</span>
+          <div>
+            <strong id="userName">User</strong>
+            <small id="userRole">Role</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="form-shell">
+        <form id="reportForm" class="report-form" enctype="multipart/form-data">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="reportType">Report type</label>
+              <select id="reportType" name="reportType" required>
+                <option value="incident">Incident</option>
+                <option value="near_miss">Near miss</option>
+                <option value="hazard">Hazard</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="severity">Severity</label>
+              <select id="severity" name="severity">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+              </select>
+            </div>
+            <div class="form-field span-2">
+              <label for="title">Title</label>
+              <input id="title" name="title" type="text" required maxlength="120">
+            </div>
+            <div class="form-field span-2">
+              <label for="description">Description</label>
+              <textarea id="description" name="description" rows="6" required maxlength="3000"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="dateOfIncident">Date and time</label>
+              <input id="dateOfIncident" name="dateOfIncident" type="datetime-local" required>
+            </div>
+            <div class="form-field">
+              <label for="department">Department</label>
+              <input id="department" name="department" type="text" required>
+            </div>
+            <div class="form-field">
+              <label for="location">Location</label>
+              <input id="location" name="location" type="text" required>
+            </div>
+            <div class="form-field">
+              <label for="evidence">Evidence</label>
+              <input id="evidence" name="evidence" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.txt">
+            </div>
+            <div class="form-field span-2">
+              <label for="potentialImpact">Potential impact</label>
+              <textarea id="potentialImpact" name="potentialImpact" rows="3"></textarea>
+            </div>
+            <div class="form-field span-2">
+              <label for="immediateAction">Immediate action taken</label>
+              <textarea id="immediateAction" name="immediateAction" rows="3"></textarea>
+            </div>
+          </div>
+          <div id="filePreview" class="file-preview"></div>
+          <div class="form-actions">
+            <button class="ghost-btn" type="reset">Clear</button>
+            <button class="primary-btn" type="submit">Submit report</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

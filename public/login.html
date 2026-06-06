@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | SafeTrack</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+  </head>
+  <body class="auth-page">
+    <main class="auth-layout">
+      <section class="auth-panel">
+        <a class="mini-brand" href="/">
+          <span class="brand-mark">ST</span>
+          <span>SafeTrack</span>
+        </a>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication">
+          <button class="auth-tab active" type="button" data-auth-tab="login">Login</button>
+          <button class="auth-tab" type="button" data-auth-tab="register">Register</button>
+        </div>
+
+        <form id="loginForm" class="auth-form active" autocomplete="on">
+          <div class="form-field">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" required autocomplete="email" placeholder="admin@safetrack.local">
+          </div>
+          <div class="form-field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" required autocomplete="current-password" placeholder="Password@123">
+          </div>
+          <button class="primary-btn full-width" type="submit">Login</button>
+        </form>
+
+        <form id="registerForm" class="auth-form" autocomplete="on">
+          <div class="two-col">
+            <div class="form-field">
+              <label for="registerName">Name</label>
+              <input id="registerName" name="name" type="text" required autocomplete="name">
+            </div>
+            <div class="form-field">
+              <label for="registerDepartment">Department</label>
+              <input id="registerDepartment" name="department" type="text" value="General">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" name="email" type="email" required autocomplete="email">
+          </div>
+          <div class="two-col">
+            <div class="form-field">
+              <label for="registerPassword">Password</label>
+              <input id="registerPassword" name="password" type="password" required minlength="8" autocomplete="new-password">
+            </div>
+            <div class="form-field">
+              <label for="registerRole">Role</label>
+              <select id="registerRole" name="role">
+                <option value="reporter">Reporter</option>
+                <option value="supervisor">Supervisor</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field hidden" id="adminCodeField">
+            <label for="adminCode">Admin setup code</label>
+            <input id="adminCode" name="adminCode" type="password" placeholder="SAFEADMIN2026">
+          </div>
+          <button class="primary-btn full-width" type="submit">Create account</button>
+        </form>
+      </section>
+
+      <section class="auth-visual" aria-label="SafeTrack snapshot">
+        <div class="signal-strip">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="snapshot-grid">
+          <div class="snapshot-cell">
+            <strong>24</strong>
+            <span>Reports tracked</span>
+          </div>
+          <div class="snapshot-cell danger">
+            <strong>3</strong>
+            <span>Critical reviews</span>
+          </div>
+          <div class="snapshot-cell warning">
+            <strong>7</strong>
+            <span>Open actions</span>
+          </div>
+          <div class="snapshot-cell success">
+            <strong>92%</strong>
+            <span>Closure rate</span>
+          </div>
+        </div>
+        <div class="timeline-preview">
+          <div class="timeline-row active">
+            <span></span>
+            <p>Report submitted</p>
+          </div>
+          <div class="timeline-row active">
+            <span></span>
+            <p>Supervisor review</p>
+          </div>
+          <div class="timeline-row">
+            <span></span>
+            <p>Corrective action</p>
+          </div>
+          <div class="timeline-row">
+            <span></span>
+            <p>Closure approval</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin | SafeTrack</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+  </head>
+  <body class="app-page">
+    <aside class="sidebar">
+      <a class="mini-brand" href="/dashboard.html">
+        <span class="brand-mark">ST</span>
+        <span>SafeTrack</span>
+      </a>
+      <nav class="side-nav" aria-label="Main">
+        <a href="/dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="/report.html" data-nav="report">New Report</a>
+        <a href="/incidents.html" data-nav="incidents">Incidents</a>
+        <a href="/admin.html" data-nav="admin" data-admin-only>Admin</a>
+      </nav>
+      <button class="ghost-btn logout-btn" type="button" data-logout>Logout</button>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Access control</p>
+          <h1>Admin</h1>
+        </div>
+        <div class="user-chip">
+          <span id="userInitials">ST</span>
+          <div>
+            <strong id="userName">User</strong>
+            <small id="userRole">Role</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="filter-panel">
+        <form id="userFilterForm" class="filter-grid user-filter-grid">
+          <input name="search" type="search" placeholder="Search users">
+          <select name="role" aria-label="Filter by role">
+            <option value="">All roles</option>
+            <option value="reporter">Reporter</option>
+            <option value="supervisor">Supervisor</option>
+            <option value="admin">Admin</option>
+          </select>
+          <select name="status" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <button class="primary-btn" type="submit">Apply</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>User approvals</h2>
+          <span id="userCount" class="muted">0 users</span>
+        </div>
+        <div id="userList" class="user-list"></div>
+      </section>
+    </main>
+  </body>
+</html>
