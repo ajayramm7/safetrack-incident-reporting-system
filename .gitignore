@@ -4,3 +4,4 @@ npm-debug.log*
 *.log
 public/uploads/*
 !public/uploads/.gitkeep
+README-full-notes.md

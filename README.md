@@ -122,38 +122,3 @@ GET    /api/notifications
 PATCH  /api/notifications/:id/read
 PATCH  /api/notifications/read-all
 ```
-
-## Resume Bullet
-
-Built SafeTrack, a full-stack digital incident and near-miss reporting system using Node.js, Express.js, MongoDB, and vanilla JavaScript, implementing JWT authentication, role-based access control, evidence uploads, corrective action workflows, admin approvals, analytics dashboards, notifications, and audit logging.
-
-## GitHub Submission
-
-Recommended repository name:
-
-```text
-safetrack-incident-reporting-system
-```
-
-Use these commands from inside this project folder:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/safetrack-incident-reporting-system.git
-git push -u origin main
-```
-
-Before pushing, do not commit `.env`, `node_modules`, uploaded evidence files, or server logs. They are already covered by `.gitignore`.
-
-## Interview Talking Points
-
-- Explain how JWT is issued during login and checked by protected Express middleware.
-- Explain how role-based access control separates reporters, supervisors, and admins.
-- Explain the MongoDB models: User, Incident, Notification, and AuditLog.
-- Explain how incident lifecycle status changes are stored in both the incident document and timeline array.
-- Explain how Multer stores uploaded evidence and links files to incidents.
-- Explain how dashboard analytics use MongoDB aggregation.
-- Explain how validation, rate limiting, Helmet, and password hashing improve security.
